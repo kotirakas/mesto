@@ -76,7 +76,7 @@
     "@type": "Person",
     "name": "Алёна Лазарева",
     "jobTitle": "Психолог, гештальт-терапевт, супервизор",
-    "image": "https://zhivoemesto.vercel.app/pic/laz.webp",
+    "image": "https://zhivoemesto.vercel.app/pic/laz2.webp",
     "url": "https://alenalazareva.vercel.app/",
     "worksFor": {
       "@type": "Organization",
@@ -470,6 +470,21 @@
       border-radius: 12px;
     }
 
+    .team-photo-frame {
+      width: 100%;
+      aspect-ratio: 3/4;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .team-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.15) translateY(-10px);
+    }
+
     .team-member h3 {
       font-size: 26px;
       margin-bottom: 6px;
@@ -830,7 +845,8 @@
     /* ── future meetings ── */
     .future-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      justify-items: center;
       gap: 32px;
       margin-top: 40px;
     }
@@ -841,6 +857,9 @@
       padding: 32px;
       display: flex;
       flex-direction: column;
+      width: 100%;
+      max-width: 460px;
+      text-align: center;
     }
 
     .future-card-photo {
@@ -1087,6 +1106,24 @@
       margin-bottom: 16px;
     }
 
+    .contact-photo-frame {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      overflow: hidden;
+    }
+
+    .contact-photo-frame .contact-photo {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      border-radius: 0;
+      object-position: center top;
+      transform: translate(-12%, -5px) scale(3);
+      transform-origin: 50% 50%;
+    }
+
     .contact-card h3 {
       font-size: 22px;
       margin-bottom: 20px;
@@ -1215,6 +1252,11 @@
         max-width: 280px;
         margin: 0 auto;
         display: block;
+      }
+
+      .team-photo-frame {
+        max-width: 280px;
+        margin: 0 auto;
       }
 
       .features-grid {
@@ -1377,7 +1419,7 @@
       <img class="hero-bg" src="pic/fon.webp" alt="" fetchpriority="high">
     </picture>
     <div class="container hero-content">
-      <p class="section-label" style="color:var(--pink)">Терапевтические группы и арт-встречи в Петербурге</p>
+      <p class="section-label" style="color:var(--pink)">Психологические встречи и терапевтические группы в Петербурге</p>
       <h1>Живое <em>Место</em></h1>
       <p>Пространство, где можно быть собой, проживать свои чувства, исследовать себя и получать новый опыт живого контакта с другими.</p>
       <div class="hero-actions">
@@ -1394,7 +1436,6 @@
     <div class="container">
       <div class="about-intro fade-in">
         <p class="section-label">О проекте</p>
-        <h2 class="section-title">Терапевтические встречи «Живое Место» в Петербурге</h2>
         <div class="section-text">
           <p>«Живое Место» - это проект, который мы создали, чтобы у людей появилось пространство для настоящих встреч с собой и другими.</p>
           <p>Мы проводим терапевтические группы, арт-встречи, мастер-классы и выезды, объединённые одной идеей: самые важные изменения происходят там, где есть живой контакт, безопасность и возможность быть собой.</p>
@@ -1409,7 +1450,7 @@
         <div class="about-us-layout">
           <img src="pic/ava.webp" alt="Анесса и Алёна — ведущие Живого Места" loading="lazy">
           <div class="section-text">
-            <p>Мы, Анесса Комарова и Алёна Лазарева, практикующие психологи и ведущие проекта «Живое Место». Нас объединяет любовь к живому контакту, уважение к уникальности каждого человека и вера в то, что самые важные изменения происходят не через давление, а через безопасную встречу с собой и другими. Мы создаём пространство, в котором можно исследовать себя, получать новый опыт и чувствовать поддержку.</p>
+            <p>Мы, Алёна Лазарева и Анесса Комарова, практикующие психологи и ведущие проекта «Живое Место». Нас объединяет любовь к живому контакту, уважение к уникальности каждого человека и вера в то, что самые важные изменения происходят не через давление, а через безопасную встречу с собой и другими. Мы создаём пространство, в котором можно исследовать себя, получать новый опыт и чувствовать поддержку.</p>
           </div>
         </div>
       </div>
@@ -1426,7 +1467,9 @@
           </div>
         </div>
         <div class="team-member">
-          <img src="pic/laz.webp" alt="Алёна Лазарева" loading="lazy">
+          <div class="team-photo-frame">
+            <img src="pic/laz.webp" alt="Алёна Лазарева" loading="lazy">
+          </div>
           <div>
             <h3>Алёна Лазарева</h3>
             <p class="role">Психолог, гештальт-терапевт, супервизор</p>
@@ -1444,9 +1487,9 @@
       <div class="how-layout">
         <div class="how-text-wrap">
           <p class="section-label">Формат</p>
-          <h2 class="section-title">Как проходят терапевтические группы</h2>
-          <p class="how-text">Мы встречаемся в уютном психологическом центре «Дорога перемен» на Васильевском острове, садимся в круг, знакомимся и обсуждаем тему встречи.</p>
-          <p class="how-text">На каждой встрече есть тема, упражнения, творческие практики, время для разговора и возможность просто побыть рядом с другими.</p>
+          <h2 class="section-title">Как проходят встречи</h2>
+          <p class="how-text">Мы встречаемся в уютных психологических пространствах в центре города, садимся в круг, немного рассказываем о себе и своих ожиданиях от нашей встречи.</p>
+          <p class="how-text">На каждой встрече есть своя тема, интересные упражнения, творческие практики, а также время для разговоров и место просто побыть рядом с другими.</p>
           <p class="how-note">Можно прийти одному. Не нужно заранее знать других участников, уметь рисовать, разбираться в психологии или быть готовым рассказывать о себе всё. Вы сами выбираете, насколько активно участвовать в практиках и чем готовы делиться.</p>
         </div>
         <div class="carousel" id="carousel">
@@ -1563,11 +1606,14 @@
     <div class="container fade-in">
       <p class="section-label">Расписание</p>
       <h2 class="section-title">Расписание групп и арт-встреч в Петербурге</h2>
-      <div class="future-empty">
-        <p class="future-empty-text">Ближайшие мероприятия будут скоро добавлены. Следите за анонсами</p>
-        <div class="future-empty-socials">
-          <a href="https://t.me/zhivoe_mesto_psy" target="_blank" class="future-social" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
-          <a href="https://vk.ru/im/channels/-240813751" target="_blank" class="future-social" aria-label="ВКонтакте"><i class="fa-brands fa-vk"></i></a>
+      <div class="future-grid">
+        <div class="future-card">
+          <img src="pic/ny.webp" alt="Моя новогодняя гирлянда" class="future-card-photo">
+          <h3 class="future-card-title">Моя новогодняя гирлянда</h3>
+          <p class="future-card-desc">Арт-терапевтическая встреча о маленьких радостях и том, что нас согревает изнутри</p>
+          <p class="future-card-details"><span class="future-icon"><i class="fa-solid fa-calendar-days"></i></span>12 декабря, 15:00–18:00</p>
+          <p class="future-card-details"><span class="future-icon"><i class="fa-solid fa-location-dot"></i></span>м. Площадь Ленина</p>
+          <a href="https://www.b17.ru/go_bTI" target="_blank" rel="noopener noreferrer" class="btn future-card-btn">Подробнее</a>
         </div>
       </div>
     </div>
@@ -1644,7 +1690,9 @@
           </div>
         </div>
         <div class="contact-card">
-          <img src="pic/laz.webp" alt="Алёна Лазарева" class="contact-photo" loading="lazy">
+          <div class="contact-photo-frame">
+            <img src="pic/laz2.webp" alt="Алёна Лазарева" class="contact-photo" loading="lazy">
+          </div>
           <h3>Алёна Лазарева</h3>
           <div class="contact-links">
             <a href="https://vk.com/sheiladeschain" target="_blank" class="contact-link">
